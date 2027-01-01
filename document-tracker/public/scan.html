@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan QR - Document Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="scan">
+  <main id="main">
+    <h1>SCAN QR</h1>
+    <div id="camera"></div>
+    <button id="live" hidden>OPEN CAMERA</button>
+    <label class="button outline">TAKE A PHOTO OF THE QR CODE<input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
+    <form id="form" class="row">
+      <label class="grow">No camera? Type the tracking number:<input name="no" placeholder="CCH-2026-0001" required></label>
+      <button>OPEN</button>
+    </form>
+    <p class="error" id="error"></p>
+    <div id="found"></div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="lib/html5-qrcode.min.js"></script>
+  <script src="js/scan.js"></script>
+</body>
+</html>

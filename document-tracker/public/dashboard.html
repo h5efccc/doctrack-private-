@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Document Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+  <main id="main">
+    <h1 id="hello"></h1>
+    <form id="search" class="row">
+      <label class="grow">FIND A PATIENT<input name="q" placeholder="Type name or tracking number" required></label>
+      <button>SEARCH</button>
+    </form>
+    <div id="results"></div>
+    <a class="button big" href="scan.html">SCAN QR</a>
+    <a class="button big outline" href="create.html">+ CREATE TRACKER</a>
+    <div class="row counts">
+      <a class="card grow center" href="processing.html">PROCESSING<b id="processing">0</b>Not yet received</a>
+      <a class="card grow center" href="completed.html">COMPLETED<b id="completed">0</b>Already received</a>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

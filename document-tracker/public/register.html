@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - Document Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+  <main id="main">
+    <form class="card narrow" id="form">
+      <h1>REGISTER</h1>
+      <label>FIRST NAME<input name="first" required></label>
+      <label>LAST NAME<input name="last" required></label>
+      <label>DEPARTMENT<select name="dept" required></select></label>
+      <label>GMAIL<input name="email" type="email" placeholder="name@gmail.com" required autocomplete="email"></label>
+      <label>PASSWORD (at least 8 characters)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+      <p class="error" id="error"></p>
+      <button>REGISTER</button>
+      <p class="center"><a href="index.html">Already registered? Log in</a></p>
+    </form>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

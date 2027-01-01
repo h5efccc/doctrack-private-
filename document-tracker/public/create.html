@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Tracker - Document Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="create">
+  <main id="main">
+    <h1>CREATE TRACKER</h1>
+    <form id="form">
+      <div class="two">
+        <label>1. PATIENT FIRST NAME<input name="first" required></label>
+        <label>2. PATIENT LAST NAME<input name="last" required></label>
+        <label>3. HOW MANY FILES?<input name="files" type="number" min="1" max="999" placeholder="e.g. 23" required></label>
+        <label>4. SEND TO WHICH DEPARTMENT?<select name="to" required></select></label>
+      </div>
+      <p>The tracking number, date, time and your name are filled in for you.</p>
+      <p class="error" id="error"></p>
+      <button>CREATE AND SEND</button>
+    </form>
+    <div id="done"></div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="lib/qrcode.js"></script>
+  <script src="js/create.js"></script>
+</body>
+</html>
