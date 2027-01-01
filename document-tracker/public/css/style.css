@@ -102,6 +102,13 @@ body:not(.in)[data-page="index"] footer, body:not(.in)[data-page="index"] footer
   #hello { padding: 20px 18px; font-size: 1.5rem; }
 }
 
+/* Demo log in panel */
+.demo-panel { margin-top: 24px; border-top: 4px solid var(--navy); }
+.demo-panel h2 { margin-top: 0; }
+.demo-panel button { width: 100%; margin: 6px 0; padding: 10px 12px; font-size: .85rem; }
+.demo-panel #reset-demo { background: #fff; color: var(--navy); border-color: var(--navy); }
+.demo-hint { margin: 0 0 10px; font-size: .85rem; color: #5d6475; }
+
 /* Printing shows only the QR label */
 @media print {
   body, body:not(.in) { background: #fff !important; }

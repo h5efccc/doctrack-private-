@@ -1,29 +1,28 @@
-# Document Tracker
+# Document Tracker (demo prototype)
 
-## Run it
-1. Install **Node.js** (the LTS version) from nodejs.org. Do this once.
-2. Open this folder in VS Code.
-3. Open the terminal (Terminal > New Terminal) and type:  `node server.js`
-4. Open `http://localhost:3000` in your browser.
-
-On Windows you can also double-click `start.bat`.
-Keep the terminal open while using the website. Press Ctrl+C to stop it.
+A clickable demo of a hospital chart-tracking app. Everything runs in the browser
+with saved-in-your-browser sample data — no server, no login needed.
 
 ## Try it
-1. Register one account in **Medical Records** and one in **Imaging Services** (each with its own Gmail).
-2. Log in as Medical Records, press CREATE TRACKER, send to Imaging Services.
-3. Log in as Imaging Services (use a private window), press I RECEIVED IT.
+Open the preview. On the log in page, use any **DEMO LOG INS** button (for example
+Maria Santos - Medical Records), then walk the flow: CREATE TRACKER, PROCESSING,
+SCAN QR, I RECEIVED IT, and the history timeline. Log out and sign in as a
+different department to receive or undo sends.
 
-## Use a phone
-Connect the phone to the same Wi-Fi as the computer and open the
-"On a phone" address shown in the terminal. If Windows asks, allow Node.js on private networks.
+The **RESET DEMO DATA** button restores the original sample records.
 
-## Where things are
-- `public/`  pages (.html), style (`css/`), page scripts (`js/`), QR tools (`lib/`)
-- `server/`  login, tracking rules, saving
-- `server/departments.js`  the list of departments
-- `data/db.json`  all saved records (appears after the first registration). Back this up.
+## Pages
+- Log in / Register (or one-click demo log ins)
+- Dashboard with search and status counts
+- Create tracker (generates the QR label)
+- Patient record (send files, undo, receive)
+- Processing / Completed lists
+- Scan QR (type the number; camera needs https)
+- History timeline
+- FAQ, Privacy, Terms
 
-## Before real patient data
-This version is for testing with made-up names. Before real use it needs https,
-a rule for who may register, and approval from the hospital's Data Protection Officer.
+## Notes
+- Sample data lives in this browser only (localStorage). Clearing site data
+  or pressing RESET restores the seed.
+- The original Node/Express version still lives in `server.js` and `server/`;
+  it is not needed for this demo.

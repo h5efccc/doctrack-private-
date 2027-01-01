@@ -1,14 +1,13 @@
-// Things every page uses: top bar, menu, talking to the server.
+// Things every page uses: top bar, menu, and the demo backend (no server).
 const page = document.body.dataset.page;
 const main = document.getElementById('main');
 const open_pages = ['index', 'register', 'faq', 'privacy', 'terms'];
 let me = null;
 
 async function api(route, body) {
-  const options = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
-  const response = await fetch('/api/' + route, options);
-  if (response.status === 401 && !open_pages.includes(page)) location.href = 'index.html';
-  return response.json();
+  const result = await window.dtMock.api(route, body);
+  if (result._status === 401 && !open_pages.includes(page)) location.href = 'index.html';
+  return result;
 }
 
 // Stops typed text from being treated as page code
@@ -18,7 +17,7 @@ const $ = (selector) => document.querySelector(selector);
 const showError = (text) => { if ($('#error')) $('#error').textContent = text || ''; else if (text) alert(text); };
 
 function fillDepartments(select, skip) {
-  return api('departments').then((list) => {
+  return window.dtMock.api('departments').then((list) => {
     select.innerHTML = '<option value="">Select department</option>' +
       list.filter((d) => d !== skip).map((d) => `<option>${esc(d)}</option>`).join('');
   });
@@ -48,3 +47,32 @@ async function layout() {
 }
 const ready = layout().then(() => me);
 document.querySelectorAll('.tabs a').forEach((a) => { if (a.getAttribute('href') === page + '.html') a.classList.add('active'); });
+
+// Demo helper on the log in page: one-click sign in as a sample user.
+if (page === 'index') {
+  const panel = document.createElement('div');
+  panel.className = 'card narrow demo-panel';
+  panel.innerHTML = `
+    <h2>DEMO LOG INS</h2>
+    <p class="demo-hint">Click a department to sign in instantly.</p>
+    <div class="demo-list">
+      <button data-email="maria.santos@gmail.com">MARIA SANTOS &mdash; MEDICAL RECORDS</button>
+      <button data-email="juan.delacruz@gmail.com">JUAN DELA CRUZ &mdash; IMAGING SERVICES</button>
+      <button data-email="ana.reyes@gmail.com">ANA REYES &mdash; EMERGENCY MEDICINE</button>
+      <button data-email="carlo.mendoza@gmail.com">CARLO MENDOZA &mdash; LABORATORY</button>
+      <button data-email="grace.lim@gmail.com">GRACE LIM &mdash; ADMITTING</button>
+      <button data-email="paolo.bautista@gmail.com">PAOLO BAUTISTA &mdash; PHARMACY</button>
+    </div>
+    <button id="reset-demo" class="outline">RESET DEMO DATA</button>`;
+  document.addEventListener('DOMContentLoaded', () => {
+    main.insertAdjacentElement('afterend', panel);
+    panel.querySelectorAll('[data-email]').forEach((b) => (b.onclick = async () => {
+      window.dtMock.quickLogin(b.dataset.email);
+      location.href = 'dashboard.html';
+    }));
+    panel.querySelector('#reset-demo').onclick = () => {
+      window.dtMock.reset();
+      location.reload();
+    };
+  });
+}
